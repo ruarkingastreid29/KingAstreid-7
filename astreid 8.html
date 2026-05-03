@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 King Astreid's 7th Birthday Royal Safari</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;700&display=swap');
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            color: white; text-align: center;
+            background-color: #0b1a07;
+            overflow-x: hidden;
+        }
+
+        /* FIXED BACKGROUND VIDEO */
+        #bg-video {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -3; object-fit: cover;
+        }
+
+        .overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: -2;
+        }
+
+        /* PHOTO FRAME */
+        .photo-container {
+            width: 85%; max-width: 350px;
+            margin: 20px auto;
+            border: 6px solid #ffd700;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            background: #1a1a1a;
+        }
+
+        .photo-container img {
+            width: 100%; display: block; object-fit: cover;
+        }
+
+        h1 { font-family: 'Luckiest Guy', cursive; font-size: 2.8rem; color: #ffd700; margin: 10px 0; }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.85);
+            margin: 15px auto; padding: 25px;
+            border-radius: 20px; max-width: 400px;
+            border: 1px solid #ffd700;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn {
+            padding: 15px 35px; border-radius: 50px;
+            background: #ffd700; color: black;
+            font-weight: bold; text-decoration: none;
+            display: inline-block; border: none;
+            cursor: pointer; margin: 10px 5px;
+        }
+
+        .dress-code-box {
+            border: 2px dashed #ffd700;
+            padding: 15px; border-radius: 15px;
+            margin-top: 15px; background: rgba(255, 215, 0, 0.1);
+        }
+
+        #intro {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: black; z-index: 999;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- START SCREEN -->
+    <div id="intro">
+        <h2 style="color: #ffd700; font-family: 'Luckiest Guy';">🌿 PREPARE FOR ADVENTURE 🌿</h2>
+        <button class="btn" style="font-size: 1.5rem;" onclick="startParty()">OPEN INVITATION</button>
+    </div>
+
+    <!-- BACKGROUND VIDEO -->
+    <video id="bg-video" loop muted playsinline>
+        <source src="jungle 2.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div id="main-content" style="display:none; padding: 20px; padding-bottom: 80px;">
+        
+        <!-- MAIN PHOTO -->
+        <div class="photo-container">
+            <img src="astreid.jpg.jpg" alt="King Astreid">
+        </div>
+
+        <h1>KING ASTREID @ 7</h1>
+
+        <!-- MUSIC PLAYLIST -->
+        <div class="card">
+            <p id="track-info" style="color: #ffd700; font-weight: bold;">🎵 LOADING SAFARI BEATS...</p>
+            <audio id="bgMusic">
+                <source src="seven_years_of_roars.mp3" type="audio/mpeg">
+            </audio>
+            <button class="btn" onclick="toggleMusic()" id="play-pause-btn">⏸ PAUSE</button>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div class="card">
+            <p style="color: #ffd700; font-weight: bold;">🕒 COUNTDOWN TO THE ROAR</p>
+            <h2 id="timer" style="font-family: 'Luckiest Guy'; font-size: 2.2rem; margin: 0;"></h2>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="card">
+            <p>📅 <strong>JUNE 28, 2026</strong> | 🕒 <strong>3:00 PM</strong></p>
+            <p>📍 <strong>MCDONALD'S SAN JACINTO</strong></p>
+            
+            <div class="dress-code-box">
+                <p style="margin: 0; font-weight: bold; color: #ffd700;">👔 DRESS CODE</p>
+                <p style="margin: 5px 0; font-size: 1.2rem; font-weight: bold;">FORMAL ATTIRE</p>
+            </div>
+        </div>
+
+        <!-- GIFT GUIDE -->
+        <div class="card">
+            <h3 style="color: #ffd700; margin-top: 0;">🎁 GIFT GUIDE</h3>
+            <p style="font-size: 0.9rem;">Your presence is enough, but a contribution to King Astreid's future is greatly appreciated. 🦁</p>
+        </div>
+
+        <div class="card">
+            <a href="https://m.me/YOUR_FB_NAME" class="btn">RSVP VIA MESSENGER</a>
+        </div>
+    </div>
+
+    <script>
+        const playlist = ["seven_years_of_roars.mp3", "explorer_king (1).mp3", "jungle_birthday_bash.mp3"];
+        let currentTrack = 0;
+        const audio = document.getElementById('bgMusic');
+
+        function startParty() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            
+            // Start Video
+            document.getElementById('bg-video').play();
+            
+            // Start Music
+            playCurrentTrack();
+
+            // Fire Confetti
+            confetti({
+                particleCount: 150, spread: 70, origin: { y: 0.6 },
+                colors: ['#ffd700', '#ffffff', '#228B22']
+            });
+        }
+
+        function playCurrentTrack() {
+            audio.src = playlist[currentTrack];
+            audio.play();
+            document.getElementById('track-info').innerText = "🎵 NOW PLAYING: " + playlist[currentTrack].toUpperCase().replace('.MP3', '');
+        }
+
+        audio.onended = () => {
+            currentTrack = (currentTrack + 1) % playlist.length;
+            playCurrentTrack();
+        };
+
+        function toggleMusic() {
+            if (audio.paused) { audio.play(); document.getElementById('play-pause-btn').innerText = "⏸ PAUSE"; }
+            else { audio.pause(); document.getElementById('play-pause-btn').innerText = "▶ PLAY"; }
+        }
+
+        const target = new Date("June 28, 2026 15:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = target - now;
+            const days = Math.floor(d / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((d % (1000 * 60)) / 1000);
+            document.getElementById('timer').innerHTML = `${days}d ${hours}h ${mins}m ${secs}s`;
+        }, 1000);
+    </script>
+</body>
+</html>
